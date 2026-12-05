@@ -1,3 +1,9 @@
+## [1.14.0-dev.17](https://github.com/MiguelNinja19/miguel-morphe-patches/compare/v1.14.0-dev.16...v1.14.0-dev.17) (2026-12-05)
+
+### 🐛 Bug Fixes
+
+* **gba:** bypass PairIP SignatureCheck (fix startup crash on re-signed builds) ([f295bd3](https://github.com/MiguelNinja19/miguel-morphe-patches/commit/f295bd3230780c4d0db428e016f4734a8878bea3))
+
 ## [1.14.0-dev.16](https://github.com/MiguelNinja19/miguel-morphe-patches/compare/v1.14.0-dev.15...v1.14.0-dev.16) (2026-12-05)
 
 ### ✨ New Features

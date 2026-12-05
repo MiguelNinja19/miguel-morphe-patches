@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.14.0-dev.16",
+  "version": "1.14.0-dev.17",
   "patches": [
     {
       "name": "Auto reward ads",
@@ -87,7 +87,7 @@
     },
     {
       "name": "Bypass PairIP license check",
-      "description": "No-ops LicenseClient.checkLicense(Context) and LicenseClient.initializeLicenseCheck() to prevent the PairIP license verification from running. Required for the app to start when installed via Morphe/SAI (not from the Play Store).",
+      "description": "Neutralises PairIP's startup protection: SignatureCheck.verifyIntegrity (crashes re-signed builds with SignatureTamperedException), SignatureCheck.verifySignatureMatches, LicenseClient.checkLicense(Context) and LicenseClient.initializeLicenseCheck(). Required for the app to start when installed via Morphe/SAI (not from the Play Store).",
       "default": true,
       "dependencies": [],
       "compatiblePackages": [

@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-05T14:02:50",
-  "description": "## [1.14.0-dev.16](https://github.com/MiguelNinja19/miguel-morphe-patches/compare/v1.14.0-dev.15...v1.14.0-dev.16) (2026-12-05)\n\n### ✨ New Features\n\n* **gba:** add patches for Emulador GBA - Jogos Retro ([7343458](https://github.com/MiguelNinja19/miguel-morphe-patches/commit/734345848a79166aa0370cdcb917f001ac0032ca))",
-  "download_url": "https://github.com/MiguelNinja19/miguel-morphe-patches/releases/download/v1.14.0-dev.16/patches-1.14.0-dev.16.mpp",
+  "created_at": "2026-12-05T16:12:20",
+  "description": "## [1.14.0-dev.17](https://github.com/MiguelNinja19/miguel-morphe-patches/compare/v1.14.0-dev.16...v1.14.0-dev.17) (2026-12-05)\n\n### 🐛 Bug Fixes\n\n* **gba:** bypass PairIP SignatureCheck (fix startup crash on re-signed builds) ([f295bd3](https://github.com/MiguelNinja19/miguel-morphe-patches/commit/f295bd3230780c4d0db428e016f4734a8878bea3))",
+  "download_url": "https://github.com/MiguelNinja19/miguel-morphe-patches/releases/download/v1.14.0-dev.17/patches-1.14.0-dev.17.mpp",
   "signature_download_url": "",
-  "version": "1.14.0-dev.16"
+  "version": "1.14.0-dev.17"
 }
