@@ -1,3 +1,16 @@
+## [1.14.0-dev.15](https://github.com/MiguelNinja19/miguel-morphe-patches/compare/v1.14.0-dev.14...v1.14.0-dev.15) (2026-12-05)
+
+### 🐛 Bug Fixes
+
+* **build:** bump morphe-patcher to 1.14.1 for MicroG/spoof compilation ([580ed82](https://github.com/MiguelNinja19/miguel-morphe-patches/commit/580ed82c3aca4ba5fff9c666eea4d3d1bbe03c47))
+* **build:** correct guava groupId (com.google.guava, not com.google.code.guava) ([05fac63](https://github.com/MiguelNinja19/miguel-morphe-patches/commit/05fac63745127f7ee71a69eaa06371f8493e2d2a))
+* **build:** resolve MicroG/spoof patch compilation — add morphe-patches-library ([f22a502](https://github.com/MiguelNinja19/miguel-morphe-patches/commit/f22a502f609341b83b2d1ce0b1f6025fa222f4ff))
+* **build:** resolve MicroG/spoof patch compilation — add morphe-patches-library ([6371b75](https://github.com/MiguelNinja19/miguel-morphe-patches/commit/6371b75e4bd1a12e881a03b7d1ca07835bf1864d))
+
+### ✨ New Features
+
+* **all:** add MicroG integration patch (GmsCore/microG support) and add Spoof signature patch ([acb240a](https://github.com/MiguelNinja19/miguel-morphe-patches/commit/acb240aee1431a9eea4ff26f410258ec8b235b93)), closes [#27](https://github.com/MiguelNinja19/miguel-morphe-patches/issues/27)
+
 ## [1.14.0-dev.14](https://github.com/MiguelNinja19/miguel-morphe-patches/compare/v1.14.0-dev.13...v1.14.0-dev.14) (2026-09-13)
 
 ### ✨ New Features

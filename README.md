@@ -20,7 +20,7 @@ https://github.com/MiguelNinja19/miguel-morphe-patches
 ## 🩹 Patches
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.14.0-dev.14](https://github.com/MiguelNinja19/miguel-morphe-patches/releases/tag/v1.14.0-dev.14)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;25 patches total
+> **[v1.14.0-dev.15](https://github.com/MiguelNinja19/miguel-morphe-patches/releases/tag/v1.14.0-dev.15)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;27 patches total
 <details open>
 <summary>📦 Hunter Assassin&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -199,12 +199,14 @@ https://github.com/MiguelNinja19/miguel-morphe-patches
 </details>
 
 <details open>
-<summary>🌐 Universal&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<summary>🌐 Universal&nbsp;&nbsp;•&nbsp;&nbsp;4 patches</summary>
 <br>
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Billing bypass](#billing-bypass) | Attempts to credit purchases by scanning the app for billing code and applying the appropriate bypass. Runs 5 phases: (1) Cocos2d-x helper, (2) GameMaker verifyPurchase, (3) Google Play Billing, (4) Unity billing bridge, (5) Fallback. Also depends on Unity IL2CPP hex patch. |  |
+| [MicroG integration](#microg-integration) | Allows the app to work without root by using microG (ReVanced GmsCore) instead of Google Play Services. Use together with the 'Spoof signature' patch so Google Play Games / Google sign-in accepts the patched app (enables online multiplayer with your account in Polytopia, for example). |  |
+| [Spoof signature](#spoof-signature) | Spoofs the package signature of the original APK so that Google Play Games / Google sign-in accepts the patched app. Use together with the 'MicroG integration' patch (required for online features, e.g. Polytopia multiplayer with your account). |  |
 | [Unity IL2CPP hex patch](#unity-il2cpp-hex-patch) | Patches libil2cpp.so to bypass Unity IL2CPP billing validation. |  |
 
 </details>
