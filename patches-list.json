@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.14.0-dev.15",
+  "version": "1.14.0-dev.16",
   "patches": [
     {
       "name": "Auto reward ads",
@@ -68,6 +68,39 @@
             },
             {
               "version": "4.0.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Bypass PairIP license check",
+      "description": "No-ops LicenseClient.checkLicense(Context) and LicenseClient.initializeLicenseCheck() to prevent the PairIP license verification from running. Required for the app to start when installed via Morphe/SAI (not from the Play Store).",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.emulator.gba.gbcfree.gameboyadvance",
+          "name": "Emulador GBA - Jogos Retro",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#E53935",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "1.2.87",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -517,6 +550,39 @@
     },
     {
       "name": "Remove ads",
+      "description": "Removes all ads: rewarded videos, interstitials, app-open ads and the full-screen \"The ad is loading...\" wait dialog. Actions that required watching an ad (starting a game, saving/loading progress, downloading) proceed immediately.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.emulator.gba.gbcfree.gameboyadvance",
+          "name": "Emulador GBA - Jogos Retro",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#E53935",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "1.2.87",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove ads",
       "description": "Simulates the purchase of the 'climbnoads' IAP product by injecting a fake Purchase into the purchase list when the game queries purchases. The game finds 'climbnoads' and treats No Ads as purchased.",
       "default": true,
       "dependencies": [],
@@ -629,6 +695,39 @@
           "targets": [
             {
               "version": "2.041",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock Premium",
+      "description": "Unlocks Premium (VIP) permanently. The subscription state is forced to active on every update (app start, RevenueCat refresh, restore), which also closes every ad gate and skips the paywall.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.emulator.gba.gbcfree.gameboyadvance",
+          "name": "Emulador GBA - Jogos Retro",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#E53935",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "1.2.87",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,

@@ -20,7 +20,7 @@ https://github.com/MiguelNinja19/miguel-morphe-patches
 ## 🩹 Patches
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.14.0-dev.15](https://github.com/MiguelNinja19/miguel-morphe-patches/releases/tag/v1.14.0-dev.15)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;27 patches total
+> **[v1.14.0-dev.16](https://github.com/MiguelNinja19/miguel-morphe-patches/releases/tag/v1.14.0-dev.16)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;30 patches total
 <details open>
 <summary>📦 Hunter Assassin&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -53,6 +53,23 @@ https://github.com/MiguelNinja19/miguel-morphe-patches
 | [Free in-app purchases (optional)](#free-in-app-purchases-optional) | Skips Google Play Billing and credits IAP items (Remove Ads) directly. OPTIONAL: The other patches already give you unlimited coins and no ads. |  |
 | [Unlimited coins (real - patches coin deduction + branch)](#unlimited-coins-real-patches-coin-deduction-branch) | Real unlimited coins patch. Searches libil2cpp.so for the coin-deduction pattern (sub w8, w8, w21; ...; str w8, [xN, #0x18]; b.le/b.lt) and NOPs BOTH the str instruction AND the conditional branch that follows it. Previous version only NOPed the str, but the b.le still canceled purchases because the subs instruction set the 'less than' flag. |  |
 | [Unlock all (weapons, skins, colors, modes, no ads + level bypass)](#unlock-all-weapons-skins-colors-modes-no-ads-level-bypass) | Hex patches libil2cpp.so to: (1) NOP level checks in AchatWeapon (pattern-based: searches for cmp w9, #51 + b.lt and cmp w9, #499 + b.lt). (2) NOP coin checks in AchatWeapon, AchatSkin, AchatColor (3x) (offset-based, verified on 67MB lib). (3) Patch RemoveAds.get_AdsRemoved to always return true. buyMiniGames is NOT patched (breaks mode init — use UnlimitedCoinsPatch to buy modes with infinite coins). Combined: unlimited coins + all weapons (no level req!) + all skins/colors + no ads. |  |
+
+</details>
+
+<details open>
+<summary>📦 Emulador GBA - Jogos Retro&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 1.2.87 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Bypass PairIP license check](#bypass-pairip-license-check) | No-ops LicenseClient.checkLicense(Context) and LicenseClient.initializeLicenseCheck() to prevent the PairIP license verification from running. Required for the app to start when installed via Morphe/SAI (not from the Play Store). |  |
+| [Remove ads](#remove-ads) | Removes all ads: rewarded videos, interstitials, app-open ads and the full-screen "The ad is loading..." wait dialog. Actions that required watching an ad (starting a game, saving/loading progress, downloading) proceed immediately. |  |
+| [Unlock Premium](#unlock-premium) | Unlocks Premium (VIP) permanently. The subscription state is forced to active on every update (app start, RevenueCat refresh, restore), which also closes every ad gate and skips the paywall. |  |
 
 </details>
 

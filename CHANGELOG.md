@@ -1,3 +1,9 @@
+## [1.14.0-dev.16](https://github.com/MiguelNinja19/miguel-morphe-patches/compare/v1.14.0-dev.15...v1.14.0-dev.16) (2026-12-05)
+
+### ✨ New Features
+
+* **gba:** add patches for Emulador GBA - Jogos Retro ([7343458](https://github.com/MiguelNinja19/miguel-morphe-patches/commit/734345848a79166aa0370cdcb917f001ac0032ca))
+
 ## [1.14.0-dev.15](https://github.com/MiguelNinja19/miguel-morphe-patches/compare/v1.14.0-dev.14...v1.14.0-dev.15) (2026-12-05)
 
 ### 🐛 Bug Fixes
