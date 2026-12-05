@@ -2,7 +2,8 @@ package com.emulator.gba.gbcfree.gameboyadvance.patches.iap
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.util.returnEarly
+import app.morphe.patches.util.returnEarly
+import app.morphe.patches.util.returnEarlyOrNull
 import com.emulator.gba.gbcfree.gameboyadvance.patches.shared.Constants.GBA
 import com.emulator.gba.gbcfree.gameboyadvance.patches.shared.InitializeLicenseCheckFingerprint
 import com.emulator.gba.gbcfree.gameboyadvance.patches.shared.LicenseActivityCloseAllTasksFingerprint
@@ -48,14 +49,14 @@ val bypassPairIpPatch = bytecodePatch(
         // 1. SignatureCheck — the VM reaches it through JNI as well, so both
         //    methods are neutralised, not only the attachBaseContext caller.
         // ------------------------------------------------------------------
-        SignatureCheckVerifyIntegrityFingerprint.method.returnEarly()
-        SignatureCheckVerifySignatureMatchesFingerprint.methodOrNull?.returnEarly(true)
+        SignatureCheckVerifyIntegrityFingerprint.returnEarly()
+        SignatureCheckVerifySignatureMatchesFingerprint.returnEarlyOrNull(intValue = 1)
 
         // ------------------------------------------------------------------
         // 2. Public license entry points.
         // ------------------------------------------------------------------
-        LicenseCheckFingerprint.method.returnEarly()
-        InitializeLicenseCheckFingerprint.method.returnEarly()
+        LicenseCheckFingerprint.returnEarly()
+        InitializeLicenseCheckFingerprint.returnEarly()
 
         // ------------------------------------------------------------------
         // 3. Force the license state to FULL_CHECK_OK.
@@ -83,17 +84,17 @@ val bypassPairIpPatch = bytecodePatch(
         // 4. Every failure / exit path. The VM calls private methods through
         //    JNI as well, so all of them are patched, not just the public API.
         // ------------------------------------------------------------------
-        LicenseClientHandleErrorFingerprint.method.returnEarly()
-        LicenseClientRetryOrThrowFingerprint.method.returnEarly()
-        LicenseClientRetryOrThrow3Fingerprint.method.returnEarly()
-        LicenseClientStartErrorDialogFingerprint.method.returnEarly()
-        LicenseClientStartPaywallFingerprint.method.returnEarly()
-        LicenseClientScheduleShutdownFingerprint.method.returnEarly()
-        LicenseClientReportSuccessFingerprint.method.returnEarly()
-        LicenseClientIsLocalCheckPassedFingerprint.method.returnEarly(true)
-        LicenseClientPerformLocalInstallerCheckFingerprint.method.returnEarly(true)
-        LicenseClientExitActionRunFingerprint.method.returnEarly()
-        LicenseValidateResponseFingerprint.method.returnEarly()
+        LicenseClientHandleErrorFingerprint.returnEarly()
+        LicenseClientRetryOrThrowFingerprint.returnEarly()
+        LicenseClientRetryOrThrow3Fingerprint.returnEarly()
+        LicenseClientStartErrorDialogFingerprint.returnEarly()
+        LicenseClientStartPaywallFingerprint.returnEarly()
+        LicenseClientScheduleShutdownFingerprint.returnEarly()
+        LicenseClientReportSuccessFingerprint.returnEarly()
+        LicenseClientIsLocalCheckPassedFingerprint.returnEarly(intValue = 1)
+        LicenseClientPerformLocalInstallerCheckFingerprint.returnEarly(intValue = 1)
+        LicenseClientExitActionRunFingerprint.returnEarly()
+        LicenseValidateResponseFingerprint.returnEarly()
 
         // ------------------------------------------------------------------
         // 5. LicenseActivity — if it is ever started (e.g. directly by native
@@ -106,8 +107,8 @@ val bypassPairIpPatch = bytecodePatch(
                 return-void
             """.trimIndent(),
         )
-        LicenseActivityExitAppFingerprint.method.returnEarly()
-        LicenseActivityCloseAppFingerprint.method.returnEarly()
-        LicenseActivityCloseAllTasksFingerprint.method.returnEarly()
+        LicenseActivityExitAppFingerprint.returnEarly()
+        LicenseActivityCloseAppFingerprint.returnEarly()
+        LicenseActivityCloseAllTasksFingerprint.returnEarly()
     }
 }
