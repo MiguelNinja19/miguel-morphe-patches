@@ -1,3 +1,10 @@
+## [1.14.0-dev.18](https://github.com/MiguelNinja19/miguel-morphe-patches/compare/v1.14.0-dev.17...v1.14.0-dev.18) (2026-12-05)
+
+### 🐛 Bug Fixes
+
+* **gba:** neutralise PairIP VM license enforcement and all exit paths ([a349ac4](https://github.com/MiguelNinja19/miguel-morphe-patches/commit/a349ac460443302722d854dcc80b61a169f415fa))
+* **gba:** use the repo's Fingerprint-level returnEarly helpers ([98b0f08](https://github.com/MiguelNinja19/miguel-morphe-patches/commit/98b0f084c336452e47691d867aa61deb43b2f8d4))
+
 ## [1.14.0-dev.17](https://github.com/MiguelNinja19/miguel-morphe-patches/compare/v1.14.0-dev.16...v1.14.0-dev.17) (2026-12-05)
 
 ### 🐛 Bug Fixes

@@ -20,7 +20,7 @@ https://github.com/MiguelNinja19/miguel-morphe-patches
 ## 🩹 Patches
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.14.0-dev.17](https://github.com/MiguelNinja19/miguel-morphe-patches/releases/tag/v1.14.0-dev.17)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;30 patches total
+> **[v1.14.0-dev.18](https://github.com/MiguelNinja19/miguel-morphe-patches/releases/tag/v1.14.0-dev.18)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;31 patches total
 <details open>
 <summary>📦 Hunter Assassin&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -57,7 +57,7 @@ https://github.com/MiguelNinja19/miguel-morphe-patches
 </details>
 
 <details open>
-<summary>📦 Emulador GBA - Jogos Retro&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
+<summary>📦 Emulador GBA - Jogos Retro&nbsp;&nbsp;•&nbsp;&nbsp;4 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -67,7 +67,8 @@ https://github.com/MiguelNinja19/miguel-morphe-patches
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Bypass PairIP license check](#bypass-pairip-license-check) | Neutralises PairIP's startup protection: SignatureCheck.verifyIntegrity (crashes re-signed builds with SignatureTamperedException), SignatureCheck.verifySignatureMatches, LicenseClient.checkLicense(Context) and LicenseClient.initializeLicenseCheck(). Required for the app to start when installed via Morphe/SAI (not from the Play Store). |  |
+| [Bypass PairIP license check](#bypass-pairip-license-check) | Neutralises the complete PairIP enforcement chain, not only the public entry points: the SignatureCheck, the LicenseClient state machine and every failure/exit path (handleError, retryOrThrow, startErrorDialogActivity, startPaywallActivity, scheduleAppShutdown, exitAction, LicenseActivity). It also forces licenseCheckState to FULL_CHECK_OK at class-init time, so the PairIP VM startup program — which reads that field through JNI and initialises the virtualised methods/strings — sees a licensed app. Required for the app to start when installed via Morphe/SAI (not from the Play Store). |  |
+| [Bypass PairIP manifest](#bypass-pairip-manifest) | Changes the application class from com.pairip.application.Application to com.from90s.emulators.play.application.EmulatorApp so the PairIP attachBaseContext hook never runs. The PairIP VM still starts from yk2.<clinit> and keeps initialising the virtualised methods. |  |
 | [Remove ads](#remove-ads) | Removes all ads: rewarded videos, interstitials, app-open ads and the full-screen "The ad is loading..." wait dialog. Actions that required watching an ad (starting a game, saving/loading progress, downloading) proceed immediately. |  |
 | [Unlock Premium](#unlock-premium) | Unlocks Premium (VIP) permanently. The subscription state is forced to active on every update (app start, RevenueCat refresh, restore), which also closes every ad gate and skips the paywall. |  |
 
