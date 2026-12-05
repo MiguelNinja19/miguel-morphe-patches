@@ -51,6 +51,41 @@ object InterstitialGateFingerprint : Fingerprint(
 )
 
 /**
+ * PairIP SignatureCheck.verifyIntegrity(Context) — APK signature verification.
+ *
+ * Runs in com.pairip.application.Application.attachBaseContext BEFORE the
+ * license check. It hashes the current signing certificate (SHA-256, Base64)
+ * and compares it with the Play Store certificate pinned in the class
+ * ("JW7ECjn78WXyld/SYWG8GYaf5oStDhevLOHv371rCy8="). A build re-signed by
+ * Morphe has a different certificate, so it throws
+ * SignatureTamperedException("Apk signature is invalid.") and the app crashes
+ * during startup. This is the "PairIP error" that remains when only the
+ * license check is bypassed.
+ */
+object SignatureCheckVerifyIntegrityFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/SignatureCheck;",
+    name = "verifyIntegrity",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "V",
+    parameters = listOf("Landroid/content/Context;"),
+)
+
+/**
+ * PairIP SignatureCheck.verifySignatureMatches(String) — certificate predicate.
+ *
+ * verifyIntegrity() is its only caller in this build, but it is forced to true
+ * as well so any other path that consults it (future PairIP versions,
+ * reflective/VM calls) also accepts the re-signed certificate.
+ */
+object SignatureCheckVerifySignatureMatchesFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/SignatureCheck;",
+    name = "verifySignatureMatches",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "Z",
+    parameters = listOf("Ljava/lang/String;"),
+)
+
+/**
  * PairIP LicenseClient.checkLicense(Context) — Play Store license verification.
  */
 object LicenseCheckFingerprint : Fingerprint(
